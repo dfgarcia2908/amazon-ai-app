@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon AI App — Compras</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-brand">
+      <span class="logo">🛒</span>
+      <span class="brand-name">Amazon AI App</span>
+    </div>
+    <nav class="navbar-links">
+      <a href="#produtos" class="nav-link active" data-section="produtos">Produtos</a>
+      <a href="#compras" class="nav-link" data-section="compras">Compras</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" aria-label="Ver carrinho">
+      🛒 <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- Product Listing Section -->
+  <main>
+    <section id="produtos" class="section active">
+      <div class="section-header">
+        <h1>Produtos</h1>
+        <p class="section-subtitle">Encontre os melhores produtos com recomendações por IA</p>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Buscar produtos..." aria-label="Buscar produtos" />
+        <select id="categoryFilter" aria-label="Filtrar por categoria">
+          <option value="">Todas as categorias</option>
+          <option value="eletronicos">Eletrônicos</option>
+          <option value="livros">Livros</option>
+          <option value="casa">Casa &amp; Jardim</option>
+          <option value="esportes">Esportes</option>
+        </select>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Cart / Checkout Section -->
+    <section id="compras" class="section">
+      <div class="section-header">
+        <h1>Carrinho de Compras</h1>
+      </div>
+      <div class="cart-layout">
+        <div class="cart-items" id="cartItems">
+          <p class="empty-msg">Seu carrinho está vazio.</p>
+        </div>
+        <aside class="cart-summary" id="cartSummary">
+          <h2>Resumo do Pedido</h2>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">R$ 0,00</span>
+          </div>
+          <div class="summary-row">
+            <span>Frete</span>
+            <span id="summaryShipping">R$ 0,00</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="summaryTotal">R$ 0,00</span>
+          </div>
+          <button class="btn btn-primary btn-block" id="checkoutBtn" disabled>
+            Finalizar Compra
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Purchase History Section -->
+    <section id="historico" class="section">
+      <div class="section-header">
+        <h1>Histórico de Compras</h1>
+      </div>
+      <div id="orderHistory" class="order-history">
+        <p class="empty-msg">Nenhuma compra realizada ainda.</p>
+      </div>
+    </section>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modal-icon">✅</div>
+        <h2 id="modalTitle">Compra Realizada!</h2>
+        <p id="modalMsg">Seu pedido foi confirmado com sucesso.</p>
+        <p class="order-id" id="modalOrderId"></p>
+        <button class="btn btn-primary" id="modalCloseBtn">Ver Histórico</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
